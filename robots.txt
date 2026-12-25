@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saulpoveda17.github.io/sitemap.xml
+Sitemap: https://saulpoveda.com/sitemap.xml
