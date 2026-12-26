@@ -193,3 +193,8 @@ select,input[type=text],input[type=email]{min-height:50px;border:2px solid var(-
 .banda.guia{background:#fff;border-top:1px solid var(--line)}.banda.guia .w{justify-content:flex-start}.banda.guia img{width:96px;height:auto;border:1px solid var(--ink);flex:none}.banda.guia .btn{margin-left:auto}.banda.guia .m{font-size:1.05rem;font-weight:400;letter-spacing:0;line-height:1.45;color:var(--txt);margin-top:8px}
 .lista{display:grid;gap:18px;justify-items:start;color:var(--ink)}.lista h2{font-size:clamp(1.9rem,3vw,2.6rem)}
 @media(max-width:860px){.gh .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "i";grid-template-rows:none}.banda.guia .btn{margin-left:0}}
+
+@media(min-width:821px){.gd:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.tw table:not(:has(.me)) tbody [data-l]{display:flex;justify-content:space-between;gap:16px;padding-bottom:8px}.tw table:not(:has(.me)) tbody td[data-l]{color:var(--ink)}[data-l]::before{content:attr(data-l);font-weight:400;color:var(--txt)}th[data-l]::before{font-weight:700;color:var(--ink)}}
+@media(min-width:821px) and (max-width:1000px){.mitad .eq{gap:6px}.mitad .eq>div{padding-inline:10px;min-width:0}}
+@media(min-width:821px) and (max-width:1000px){.mitad .caso.igual>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.mitad .caso.igual dt{font-size:1.2rem}}
