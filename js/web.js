@@ -87,7 +87,7 @@
   function cuenta() { var c = guardada(), li = $("#con-cuenta"), h = $("#h-cuenta"); if (!li) return; li.hidden = !c; h.value = c ? c.t + ". " + c.s : ""; }
   var form = $("#book");
   if (form) {
-    var FIJOS = ["1-1", "6-1", "1-5", "15-8", "12-10", "1-11", "6-12", "8-12", "25-12"], dias = $("#dias"), dd = new Date(), n = 0;
+    var FIJOS = ["1-1", "6-1", "1-5", "15-8", "12-10", "1-11", "6-12", "8-12", "25-12"], dias = $("#dias"), dd = new Date(), n = 0, fechas = [];
     dd.setHours(12, 0, 0, 0); dias.innerHTML = "";
     while (n < 10) {
       dd.setDate(dd.getDate() + 1);
@@ -96,8 +96,25 @@
       l.innerHTML = '<input type="radio" name="dia"><span><i style="font-style:normal"></i><b></b></span>';
       $("input", l).value = largo; $("input", l).setAttribute("aria-label", largo);
       $("i", l).textContent = dd.toLocaleDateString("es-ES", { weekday: "short" }).replace(".", ""); $("b", l).textContent = dd.getDate();
-      dias.appendChild(l); n++;
+      dias.appendChild(l); fechas.push(dd.getTime()); n++;
     }
+    /* Horas de España y su equivalente en la zona de quien visita */
+    var zona = "", horas = $$("input[name=hora]", form);
+    function local(h) {
+      var i = $$("input[name=dia]", form).findIndex(function (x) { return x.checked; }), b = new Date(fechas[i < 0 ? 0 : i]), q = h.split(":");
+      var u = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate(), +q[0], +q[1]);
+      var m = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(u)).split(":");
+      return new Date(u - ((+m[0] * 60 + +m[1]) - (+q[0] * 60 + +q[1])) * 6e4).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+    }
+    function pintaHoras() {
+      try {
+        var otra = horas.some(function (x) { return local(x.value) !== x.value; });
+        zona = otra ? Intl.DateTimeFormat().resolvedOptions().timeZone : "";
+        $("#zona").textContent = otra ? "(debajo, la tuya)" : "";
+        horas.forEach(function (x) { var c = x.nextElementSibling; c.textContent = x.value; if (otra) { var k = document.createElement("small"); k.textContent = local(x.value); c.appendChild(k); } });
+      } catch (e) { zona = ""; }
+    }
+    dias.addEventListener("change", pintaHoras); pintaHoras();
     cuenta();
     var msg = $("#msg"), err = function (t, e) { msg.textContent = t; msg.className = "msg err"; if (e) e.focus(); };
     form.addEventListener("submit", function (e) {
@@ -107,6 +124,7 @@
       if (!g("nombre")) return err("Dime tu nombre para saber con quién hablo.", form.nombre);
       if (!form.privacidad.checked) return err("Marca la casilla de privacidad para enviar la reserva.", form.privacidad);
       msg.className = "msg";
+      fd.set("hora", g("hora") + " (hora de España)" + (zona ? ", " + local(g("hora")) + " en " + zona : ""));
       if (via === "wa") {
         var t = "Hola Saúl, soy " + g("nombre") + (g("negocio") ? " (" + g("negocio") + ")" : "") + ". Quiero reservar la llamada de 40 minutos.\n\nDía: " + g("dia") + "\nHora: " + g("hora") + (g("cuenta") ? "\n\nMi cálculo: " + g("cuenta") : "");
         window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(t), "_blank", "noopener");
@@ -119,4 +137,24 @@
       }).catch(function () { err("No se ha podido enviar. Prueba por WhatsApp o escríbeme a saulpoveda.marketing@gmail.com."); });
     });
   }
+
+  /* ---------- Guía descargable ---------- */
+  var gf = $("#guia"), PDF = "/descargas/plan-captacion-90-dias-saul-poveda.pdf";
+  if (gf) gf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = $("#gmsg"), b = $("button", gf), mal = function (x, c) { m.textContent = x; m.className = "msg err"; c.focus(); };
+    var nombre = gf.elements.nombre.value.trim();
+    if (!nombre) return mal("Dime tu nombre.", gf.elements.nombre);
+    if (!gf.elements.email.value.trim() || !gf.elements.email.checkValidity()) return mal("Escribe un email válido, por ejemplo ana@correo.com.", gf.elements.email);
+    if (!gf.elements.dedicacion.value) return mal("Elige a qué te dedicas.", gf.elements.dedicacion);
+    if (!gf.elements.privacidad.checked) return mal("Marca la casilla de privacidad para descargar la guía.", gf.elements.privacidad);
+    m.className = "msg"; m.textContent = "Preparando tu guía…"; b.disabled = true;
+    var lista = function () {
+      var d = document.createElement("div"); d.className = "form lista"; d.tabIndex = -1;
+      d.innerHTML = '<h2></h2><p>La descarga empieza sola. También puedes abrirla con este botón.</p><a class="btn" id="pdf" download href="' + PDF + '">Abrir la guía</a><p><b>¿Quieres que la veamos juntos?</b> En 40 minutos revisamos tus números. Es gratis.</p><a class="btn o" href="/#reservar">Reservar 40 minutos</a>';
+      $("h2", d).textContent = "Tu guía está lista, " + nombre.split(" ")[0]; gf.replaceWith(d); d.focus(); $("#pdf").click();
+    };
+    fetch(gf.action, { method: "POST", body: new FormData(gf), headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw 0; lista(); })
+      .catch(function () { b.disabled = false; m.className = "msg err"; m.innerHTML = 'Tus datos no se han podido enviar. Vuelve a probar en un momento o <a href="' + PDF + '" download>descarga la guía aquí</a>.'; });
+  });
 })();

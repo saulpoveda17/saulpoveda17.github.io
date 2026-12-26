@@ -182,3 +182,14 @@ select,input[type=text],input[type=email]{min-height:50px;border:2px solid var(-
 @media(max-width:480px){.pn{padding:18px 18px 20px}.cab .acts .btn{flex:1 1 auto}}
 @media(min-width:821px){.cab.yo .pn{width:310px;bottom:26px;left:-8px}.cab.yo .cab__f{padding-bottom:84px}}
 @media(min-width:821px) and (max-width:1100px){.pn{width:330px;padding:18px 20px}.pn__s{display:none}.pn__k{margin-bottom:10px}.cab.yo .pn{width:270px;left:-24px}}
+/* ===== ampliación SEO ===== */
+.caso.igual div:last-child dt{color:var(--ink)}.nume li>span b{font-weight:700}.eqs>p{color:var(--txt)}.mitad .eq b{font-size:clamp(1.2rem,1.7vw,1.6rem)}
+#zona{font-weight:400}.ops small{display:block;font-size:.8rem;font-weight:400;color:var(--txt)}.ops input:checked+span small{color:var(--ink)}
+@media(max-width:700px){.tw table:not(:has(.me)) :is(tr,th,td){display:block}.tw table:not(:has(.me)) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tw table:not(:has(.me)) tbody tr{padding:18px 0;border-bottom:1px solid var(--line)}.tw table:not(:has(.me)) tbody :is(th,td){border:0;padding:0 0 4px}.tw table:not(:has(.me)) tbody th{font-size:1.2rem}}
+/* ===== guía descargable ===== */
+.form select{width:100%;min-height:50px}.form>h2{font-size:clamp(1.6rem,2.3vw,2.1rem)}.trampa{position:absolute;left:-9999px}
+.gh{background:var(--viva);overflow:clip}.gh .w{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"t f" "i f";grid-template-rows:auto 1fr;gap:36px clamp(32px,5vw,84px);padding-block:clamp(32px,4vw,56px) clamp(48px,6vw,84px)}.gh__t{grid-area:t;display:grid;gap:24px;align-content:start}.gh h1{font-size:clamp(2.5rem,4.6vw,4.6rem);line-height:1.02}.gh .lead,.gh .bc{color:var(--ink)}.gh .form{grid-area:f;align-self:start;gap:18px}
+.gh__i{grid-area:i;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-self:end}.gh__i img{width:100%;height:auto;border:2px solid var(--ink)}
+.banda.guia{background:#fff;border-top:1px solid var(--line)}.banda.guia .w{justify-content:flex-start}.banda.guia img{width:96px;height:auto;border:1px solid var(--ink);flex:none}.banda.guia .btn{margin-left:auto}.banda.guia .m{font-size:1.05rem;font-weight:400;letter-spacing:0;line-height:1.45;color:var(--txt);margin-top:8px}
+.lista{display:grid;gap:18px;justify-items:start;color:var(--ink)}.lista h2{font-size:clamp(1.9rem,3vw,2.6rem)}
+@media(max-width:860px){.gh .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "i";grid-template-rows:none}.banda.guia .btn{margin-left:0}}
