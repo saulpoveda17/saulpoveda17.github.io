@@ -154,7 +154,10 @@
       d.innerHTML = '<h2></h2><p>La descarga empieza sola. También puedes abrirla con este botón.</p><a class="btn" id="pdf" download href="' + PDF + '">Abrir la guía</a><p><b>¿Quieres que la veamos juntos?</b> En 40 minutos revisamos tus números. Es gratis.</p><a class="btn o" href="/#reservar">Reservar 40 minutos</a>';
       $("h2", d).textContent = "Tu guía está lista, " + nombre.split(" ")[0]; gf.replaceWith(d); d.focus(); $("#pdf").click();
     };
-    fetch(gf.action, { method: "POST", body: new FormData(gf), headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw 0; lista(); })
+    var datos = new URLSearchParams(new FormData(gf));
+    var envia = function (u) { return fetch(u, { method: "POST", body: datos, headers: { Accept: "application/json" }, signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j.ok) throw 0; }); };
+    /* Primero, la hoja de contactos; si falla, el correo */
+    envia(gf.action).catch(function () { return envia(gf.dataset.reserva); }).then(lista)
       .catch(function () { b.disabled = false; m.className = "msg err"; m.innerHTML = 'Tus datos no se han podido enviar. Vuelve a probar en un momento o <a href="' + PDF + '" download>descarga la guía aquí</a>.'; });
   });
 })();
